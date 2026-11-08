@@ -1,0 +1,29 @@
+{
+  "runtime": "1.4.4",
+  "platform": "win32",
+  "os": "10.0.26300",
+  "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+  "memoryGB": 190,
+  "measuredAt": "2026-11-08T03:49:49.915Z",
+  "method": "Warm local backend/codec measurements; excludes browser rendering and debounce. Not a typing latency measurement.",
+  "sizes": [
+    {
+      "bodyCharacters": 50000,
+      "actualCharacters": 59738,
+      "beats": 100,
+      "iterations": 12,
+      "readP95ms": 5.717100000000073,
+      "editorCodecP95ms": 9.47829999999999,
+      "saveP95ms": 42.98959999999988
+    },
+    {
+      "bodyCharacters": 200000,
+      "actualCharacters": 209738,
+      "beats": 100,
+      "iterations": 12,
+      "readP95ms": 4.744999999999891,
+      "editorCodecP95ms": 9.523699999999963,
+      "saveP95ms": 44.265300000000025
+    }
+  ]
+}

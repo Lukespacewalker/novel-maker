@@ -1,0 +1,94 @@
+[
+  {
+    "sha256": "5CB2200D16D17B74805EF1F6699BE9F977835D049E9F60A331D1E8CD1C3C4617",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\runtime.ts"
+  },
+  {
+    "sha256": "886F3D9E9EAEEC503AE1EF8FBCCDEF97C446DE8276F6EA6D21FCD7D2D8391A79",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\services.ts"
+  },
+  {
+    "sha256": "8771AE3413ACA5964038CC5BFE6DFCB416CE539E616D9122F8A09AE8D5B422B1",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\ai\\context.ts"
+  },
+  {
+    "sha256": "5D3FB570BAD0D65C85F8914F4132E24138DFA334F53E794B18117E6B8B85D618",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\ai\\grok.ts"
+  },
+  {
+    "sha256": "C8055C8F2692023E0FEB84F1055FE211198CF524AF5684F1FEFEEA4CD7A014D8",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\ai\\openai.ts"
+  },
+  {
+    "sha256": "EF44813284BC21EC2DD41876D3B58A852984F877363F350B394B2888D7002256",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\ai\\runs.ts"
+  },
+  {
+    "sha256": "1E2E67D03BE5D00F237AB62B16E92C2ECB2F5ED0486B757DD046F5300820682F",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\auth\\local.ts"
+  },
+  {
+    "sha256": "B9C6496CC7835E2DECBED4A1C3FFBDBF66ED715D7F1779982FE0F37BC937F757",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\auth\\openai.ts"
+  },
+  {
+    "sha256": "5BBE6015AAFDE5A31CEA05AA51FCD31B0F2E23F0AEF470D5309046220B22859A",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\auth\\vault.ts"
+  },
+  {
+    "sha256": "8490F167A888A7D6A6F492C10145395B40EB4ABA0ADBA053B724AC7688A0E667",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\documents\\files.ts"
+  },
+  {
+    "sha256": "FFB317499E47F5F8F54FC78C5122E0A80F488369838B25908B04F1ECAFDBBB06",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\documents\\lock.ts"
+  },
+  {
+    "sha256": "4D12DAF391E52FFAE6A785B0ADE051D5E90E402734F9E3668DB0EB14CEBFBF1D",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\documents\\revisions.ts"
+  },
+  {
+    "sha256": "0622FF489ECFC8D69814FDF1433373DCA2EE8E2CC76295DE3017D8B6FB7ED9BC",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\projects\\store.ts"
+  },
+  {
+    "sha256": "63183FADA0FE65ED10AFC41C3A50A909D3CFE96F750C60BB9DF303DFA8C48E9C",
+    "path": "D:\\Novel-Maker\\src\\lib\\server\\projects\\templates.ts"
+  },
+  {
+    "sha256": "8FB4F0C52CEA2BA5542C8B997A9FD2F7A3A1842A78420CAED5820EB7148D743C",
+    "path": "D:\\Novel-Maker\\src\\hooks.server.ts"
+  },
+  {
+    "sha256": "F10D9CF834F542DCB79F062823A8653C4276967AED795E03CC85DB8ED09DED4B",
+    "path": "D:\\Novel-Maker\\src\\routes\\api\\command\\+server.ts"
+  },
+  {
+    "sha256": "9AC863D8B1B8907F0DFFF20B3617619447D65D33EC57DCAC5B289B48630B6E67",
+    "path": "D:\\Novel-Maker\\src\\routes\\auth\\callback\\+server.ts"
+  },
+  {
+    "sha256": "47C35E67DA51FA6C58DA00C9B6D2F52F3573DEBAABEFB0D2DBEDA864425EE792",
+    "path": "D:\\Novel-Maker\\vite.config.ts"
+  },
+  {
+    "sha256": "9CF051E734FC5E1C9E144E4425071082CA8E8F315318E30C9769E7A9F426945A",
+    "path": "D:\\Novel-Maker\\scripts\\probe-grok.ts"
+  },
+  {
+    "sha256": "5F1CDF965C3788CF6F82FE503D391A8966EDCE141C01CFAE681EC3DCEEA07746",
+    "path": "D:\\Novel-Maker\\scripts\\project-lock.ps1"
+  },
+  {
+    "sha256": "F10AA69512511990F5CE0BB52E856E75F09DCC7037D1455ED4152754A5CDC150",
+    "path": "D:\\Novel-Maker\\scripts\\setup-bun.ps1"
+  },
+  {
+    "sha256": "9991CEBCA8451665DF907FB4B8E2EB4716FACC665814ED538F2337B6BD1BBDBB",
+    "path": "D:\\Novel-Maker\\scripts\\start.ts"
+  },
+  {
+    "sha256": "0D844A2F176953A124068072F1F48C73C3D8B4731D9268F0685E84B033FA51C0",
+    "path": "D:\\Novel-Maker\\scripts\\vault.ps1"
+  }
+]
