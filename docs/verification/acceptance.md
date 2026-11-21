@@ -60,3 +60,9 @@ Other approved-design requirements incomplete or unverified:
 - Unsupported raw blocks are preserved. Cross-Beat destructive rich edits are rejected with a message; use structural actions or Markdown.
 
 The original design and design-only PASS remain historical evidence. No requirement is silently waived by this preview delivery.
+
+## Private remote access follow-up — 21 November 2026
+
+Typecheck, production build, 36 repository tests and the production HTTP smoke test passed. The smoke test covers rejection of missing and forged Access tokens, forwarded loopback requests and remote launcher requests. A separate reviewer checked 8 exact file hashes against baseline `50d7d8a`, passed 5 targeted tests and 4 integration probes with synthetic JWTs, and found no actionable issue in the reviewed access changes. The reviewer did not write product code and used the shared checkout with mocked JWKS and storage for the integration probes.
+
+Live deployment awaits management access to the Cloudflare account that owns the active Windows Tunnel connector. The online hostname, signed-in browser access and uptime outside the home network have not yet been verified.

@@ -3,12 +3,13 @@ import { claim, runtime } from '../../../lib/server/runtime';
 import type { RequestHandler } from './$types';
 import { services, providerStatuses } from '../../../lib/server/services';
 import { buildContext } from '../../../lib/server/ai/context';
+import { remoteActionAllowed } from '../../../lib/server/auth/access';
 function text(body: Record<string, unknown>, name: string, max = 300) {
   const v = body[name];
   if (typeof v !== 'string' || v.length > max) throw new Error('ข้อมูลไม่ถูกต้อง: ' + name);
   return v;
 }
-export const POST: RequestHandler = async ({ request, url }) => {
+export const POST: RequestHandler = async ({ request, url, locals }) => {
   try {
     if (!request.headers.get('content-type')?.startsWith('application/json'))
       return json({ error: 'JSON required' }, { status: 415 });
@@ -27,9 +28,14 @@ export const POST: RequestHandler = async ({ request, url }) => {
       chunks.push(value);
     }
     const bodyText = Buffer.concat(chunks).toString('utf8');
-    const b = JSON.parse(bodyText) as Record<string, unknown>,
-      action = text(b, 'action'),
-      store = await runtime.store;
+    const b = JSON.parse(bodyText) as Record<string, unknown>;
+    const action = text(b, 'action');
+    if (locals.remoteAccess && !remoteActionAllowed(action))
+      return json(
+        { error: 'การตั้งค่านี้ต้องเปิด Novel Maker จากเครื่อง Windows ที่เก็บต้นฉบับ' },
+        { status: 403 },
+      );
+    const store = await runtime.store;
     const p = () => text(b, 'projectId'),
       d = () => text(b, 'documentId'),
       req = typeof b.requestId === 'string' ? text(b, 'requestId', 100) : undefined;

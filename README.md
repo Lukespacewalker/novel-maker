@@ -62,4 +62,24 @@ Library เริ่มต้น: `%USERPROFILE%\Documents\Novel Maker` เพ�
 
 Dev ใช้ 5173; Production ใช้ 4173 แบบ loopback เท่านั้น ปิด Production ก่อนรัน HTTP test ซึ่งใช้ port 4173 กับข้อมูลชั่วคราว อย่ารัน build ทับ dev server ระหว่างตรวจ UI ใช้ `NOVEL_DATA_DIR` และ `NOVEL_LIBRARY_DIR` แยกข้อมูลทดสอบจากงานจริง
 
+## เปิดใช้จากนอกบ้านด้วย Cloudflare Tunnel
+
+Novel Maker ยังรันบน Windows และใช้ Folder เดิม เครื่องต้องเปิดอยู่และแอปกับ Tunnel ต้องทำงานอยู่
+
+1. ใน Cloudflare Zero Trust สร้าง **Self-hosted Access application** สำหรับ hostname ใหม่ทั้งโดเมนย่อย ตั้ง Allow เฉพาะอีเมลเจ้าของที่ได้รับอนุญาต จด Team name และ Application Audience (AUD)
+2. สร้างไฟล์ `.local/cloudflare.env` ด้วยค่าจาก Access ค่าตัวอย่างด้านล่างต้องแทนด้วยข้อมูลของคุณ
+
+   ```dotenv
+   NOVEL_ACCESS_ORIGIN=https://novel.example.com
+   NOVEL_ACCESS_TEAM=your-team
+   NOVEL_ACCESS_AUDIENCE=your-64-character-audience-tag
+   NOVEL_ACCESS_EMAIL=owner@example.com
+   ```
+
+3. รัน `.\Start-NovelMaker.ps1 -Remote` ใน PowerShell ที่เครื่องเก็บนิยาย
+4. เพิ่ม Published application route ใน Tunnel เดิมสำหรับ hostname นั้น ตั้ง origin เป็น `http://127.0.0.1:4173` คง HTTP Host เป็น hostname ออนไลน์ เปิด **Protect with Access** แล้วใส่ Team และ AUD เดียวกัน
+5. ตรวจจาก Browser ที่ยังไม่ล็อกอินว่าถูกส่งไปหน้า Access จากนั้นเข้าโดยใช้อีเมลที่อนุญาตและเปิดโปรเจกต์
+
+แอปตรวจลายเซ็น อายุ token, issuer, AUD และอีเมลของ Cloudflare Access ทุกคำขอที่ใช้โครงงานจากระยะไกล การเพิ่ม Library root และตั้งค่าหรือเปลี่ยนบัญชี AI ทำจากหน้าที่เปิดในเครื่อง Windows เอกสารการตั้งค่าอ้างอิง [Cloudflare Access สำหรับเว็บที่โฮสต์เอง](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) และ [Protect with Access](https://developers.cloudflare.com/tunnel/reference/origin-parameters/#access)
+
 [แบบออกแบบเดิม](docs/design/2026-11-08-local-novel-design.md) · [แผนปัจจุบัน](docs/implementation-plan.md) · [ผลตรวจรับ](docs/verification/acceptance.md)

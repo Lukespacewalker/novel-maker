@@ -17,6 +17,10 @@ const child = spawn(process.execPath, ['build/index.js'], {
     NOVEL_DATA_DIR: join(base, 'app'),
     NOVEL_LIBRARY_DIR: join(base, 'books'),
     NOVEL_BOOTSTRAP: ticket,
+    NOVEL_ACCESS_ORIGIN: 'https://novel.example.com',
+    NOVEL_ACCESS_TEAM: 'novel-test',
+    NOVEL_ACCESS_AUDIENCE: 'a'.repeat(64),
+    NOVEL_ACCESS_EMAIL: 'owner@example.com',
   },
 });
 const origin = 'http://127.0.0.1:4173';
@@ -62,6 +66,27 @@ try {
     (await post({ action: 'init' }, { cookie, origin, host: 'attacker.invalid' })).status,
     403,
   );
+  const remoteHeaders = { host: 'novel.example.com', origin: 'https://novel.example.com' };
+  assert.equal((await fetch(origin, { headers: { host: remoteHeaders.host } })).status, 403);
+  assert.equal((await post({ action: 'init' }, { ...remoteHeaders, cookie })).status, 403);
+  assert.equal(
+    (
+      await post(
+        { action: 'init' },
+        { ...remoteHeaders, 'cf-access-jwt-assertion': 'forged.payload.value' },
+      )
+    ).status,
+    403,
+  );
+  assert.equal(
+    (await post({ action: 'init' }, { cookie, origin, 'cf-ray': 'test-proxy' })).status,
+    403,
+  );
+  assert.equal(
+    (await fetch(origin + '/launch?ticket=' + ticket, { headers: { host: remoteHeaders.host } }))
+      .status,
+    403,
+  );
   const init = await post({ action: 'init' }, { cookie, origin });
   assert.equal(init.status, 200);
   const data = (await init.json()) as { result: { roots: string[] } };
@@ -102,7 +127,7 @@ try {
   assert.match(csp, /script-src/);
   assert.ok(!/script-src[^;]*'unsafe-inline'/.test(csp));
   console.log(
-    'PASS: real HTTP bootstrap, cookie, origin/host rejection, project creation, tab lease, clean export, OAuth callback rejection and CSP',
+    'PASS: real HTTP bootstrap, session, host and Origin checks, project creation, tab lease, clean export, OAuth rejection, CSP, and denial of unauthorized remote requests',
   );
 } finally {
   await new Promise<void>((yes) => {
